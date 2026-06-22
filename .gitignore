@@ -1,0 +1,48 @@
+﻿# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# environment files - DO NOT UPLOAD SECRETS
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+website/.env.local
+mobile-app/.env
+
+# build outputs
+dist/
+build/
+.next/
+out/
+.expo/
+.expo-shared/
+web-build/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# mobile generated
+android/
+ios/
+
+# uploads/temp
+uploads/
+tmp/
+temp/
+
+# database/local
+*.sqlite
+*.db

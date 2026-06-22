@@ -1,0 +1,34 @@
+version: "3.9"
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      MONGODB_URI: mongodb://mongo:27017/part_time_pathways
+      JWT_SECRET: local_access_secret_change_me
+      REFRESH_TOKEN_SECRET: local_refresh_secret_change_me
+      CLIENT_URL: http://localhost:3000
+      APP_BASE_URL: http://localhost:5000
+    depends_on:
+      - mongo
+  website:
+    build: ./website
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:5000/api
+    depends_on:
+      - backend
+volumes:
+  mongo_data:

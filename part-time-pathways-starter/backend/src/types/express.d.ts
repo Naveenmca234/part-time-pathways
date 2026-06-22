@@ -1,0 +1,14 @@
+import { Types } from "mongoose";
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: {
+        id: string;
+        role: "WORKER" | "WORK_GIVER" | "ADMIN";
+      };
+    }
+  }
+}
+
+export {};
